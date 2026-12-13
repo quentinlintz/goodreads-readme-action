@@ -95,16 +95,16 @@ jobs:
 
 ## Inputs
 
-| Name              | Description                                    | Accepts                 | Default           |
-| ----------------- | ---------------------------------------------- | ----------------------- | ----------------- |
-| goodreads-user-id | your profile ID                                | number                  | required          |
-| readme-path       | a file path, including subdirectories          | string                  | README.md         |
-| shelf             | your Goodreads shelf to target                 | string                  | currently-reading |
-| section           | the name shared by the START/END markers       | string                  | GOODREADS-LIST    |
-| sort              | newest first: supplied by Goodreads            | date-added or date-read | date-added        |
-| show-rating       | stars that represent your book ratings         | boolean                 | false             |
-| show-subtitles    | when false, trims titles up to the first colon | boolean                 | true              |
-| max-books         | limit to the number of books rendered          | positive integer        | 10                |
+| Name              | Description                                            | Accepts                 | Default           |
+| ----------------- | ------------------------------------------------------ | ----------------------- | ----------------- |
+| goodreads-user-id | your profile ID                                        | number                  | required          |
+| readme-path       | a file path, including subdirectories                  | string                  | README.md         |
+| shelf             | your Goodreads shelf to target                         | string                  | currently-reading |
+| section           | the name shared by the START/END markers               | string                  | GOODREADS-LIST    |
+| sort              | newest first: supplied by Goodreads                    | date-added or date-read | date-added        |
+| show-rating       | stars that represent your book ratings                 | boolean                 | false             |
+| show-subtitles    | when false, keeps only the text before the first colon | boolean                 | true              |
+| max-books         | limit to the number of books rendered                  | positive integer        | 10                |
 
 ## Behavior
 
