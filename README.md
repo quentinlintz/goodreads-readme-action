@@ -1,8 +1,5 @@
 # Goodreads README Action
 
-> [!WARNING]
-> Goodreads [discontinued RSS in October 2026](https://www.goodreads.com/blog/show/20-more-rss-feeds), which was required for this action to successfully run. Releases v1.0.0 and v1.0.1 are affected by a 404 returned from the RSS path, but existing README content is preserved. Use v2.0.0 for the new widget-based shelf fetching method!
-
 Automatically update your profile README with any of your public [Goodreads](https://goodreads.com) shelves!
 
 ## Why
@@ -56,7 +53,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Pull currently reading
-        uses: quentinlintz/goodreads-readme-action@v2.0.0
+        uses: quentinlintz/goodreads-readme-action@v2.1.0
         with:
           goodreads-user-id: 160841838 # Replace this with your Goodreads profile ID
           shelf: currently-reading
@@ -66,7 +63,7 @@ jobs:
           max-books: 5
 
       - name: Pull recently read
-        uses: quentinlintz/goodreads-readme-action@v2.0.0
+        uses: quentinlintz/goodreads-readme-action@v2.1.0
         with:
           goodreads-user-id: 160841838 # Replace this with your Goodreads profile ID
           shelf: read
@@ -92,21 +89,22 @@ jobs:
 
 - Add matching HTML-comment markers to your GitHub profile's README.md for replacing.
 
-- Add `quentinlintz/goodreads-readme-action@v2.0.0` to a workflow in your GitHub profile repo. Save it under `.github/workflows/`.
+- Add `quentinlintz/goodreads-readme-action@v2.1.0` to a workflow in your GitHub profile repo. Save it under `.github/workflows/`.
 
 - When you've pushed this, trigger the workflow from the Actions tab and your README will be updated.
 
 ## Inputs
 
-| Name              | Description                              | Accepts                 | Default           |
-| ----------------- | ---------------------------------------- | ----------------------- | ----------------- |
-| goodreads-user-id | your profile ID                          | number                  | required          |
-| readme-path       | a file path, including subdirectories    | string                  | README.md         |
-| shelf             | your Goodreads shelf to target           | string                  | currently-reading |
-| section           | the name shared by the START/END markers | string                  | GOODREADS-LIST    |
-| sort              | newest first: supplied by Goodreads      | date-added or date-read | date-added        |
-| show-rating       | stars that represent your book ratings   | boolean                 | false             |
-| max-books         | limit to the number of books rendered    | positive integer        | 10                |
+| Name              | Description                                            | Accepts                 | Default           |
+| ----------------- | ------------------------------------------------------ | ----------------------- | ----------------- |
+| goodreads-user-id | your profile ID                                        | number                  | required          |
+| readme-path       | a file path, including subdirectories                  | string                  | README.md         |
+| shelf             | your Goodreads shelf to target                         | string                  | currently-reading |
+| section           | the name shared by the START/END markers               | string                  | GOODREADS-LIST    |
+| sort              | newest first: supplied by Goodreads                    | date-added or date-read | date-added        |
+| show-rating       | stars that represent your book ratings                 | boolean                 | false             |
+| show-subtitles    | when false, keeps only the text before the first colon | boolean                 | true              |
+| max-books         | limit to the number of books rendered                  | positive integer        | 10                |
 
 ## Behavior
 

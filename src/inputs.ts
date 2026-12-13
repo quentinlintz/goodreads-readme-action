@@ -32,6 +32,13 @@ const actionConfigSchema = z.object({
       .transform((v) => v === "true")
       .default(false),
   ),
+  subtitles: z.preprocess(
+    blankToUndefined,
+    z
+      .enum(["true", "false"])
+      .transform((v) => v === "true")
+      .default(true),
+  ),
   limit: z.preprocess(
     blankToUndefined,
     z
@@ -51,6 +58,7 @@ export type ParseInputsParams = {
   marker?: string;
   sort?: string;
   ratings?: string;
+  subtitles?: string;
   limit?: string;
 };
 

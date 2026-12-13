@@ -3,7 +3,7 @@ import path from "path";
 import { describe, expect, test } from "vitest";
 import { parseXml } from "./parser.js";
 import { orderShelf, SortChoice } from "./ordering.js";
-import { renderShelf } from "./render.js";
+import { renderShelf, type RenderableOptions } from "./render.js";
 import { rssConverter, widgetConverter } from "./update.js";
 import { parseHtml } from "./widget.js";
 
@@ -63,7 +63,7 @@ const rssPipeline = (
   const shelfData = parseXml(xml);
   const orderedShelf = orderShelf(shelfData, sort, limit);
   const renderable = rssConverter(orderedShelf);
-  return renderShelf(renderable, rating);
+  return renderShelf(renderable, { showRating: rating });
 };
 
 describe("rss pipeline", () => {
@@ -113,6 +113,10 @@ const widgetReadRatingsMarkdownFilePath = path.resolve(
   process.cwd(),
   "tests/fixtures/widget-read-dr-desc-ratings.expected.md",
 );
+const widgetReadSubtitlesMarkdownFilePath = path.resolve(
+  process.cwd(),
+  "tests/fixtures/widget-read-dr-desc-subtitles.expected.md",
+);
 
 const currentlyReadingHtmlData = fs.readFileSync(
   currentlyReadingHtmlFilePath,
@@ -129,11 +133,21 @@ const widgetReadRatingsRendered = fs.readFileSync(
   widgetReadRatingsMarkdownFilePath,
   "utf-8",
 );
+const widgetReadSubtitlesRendered = fs.readFileSync(
+  widgetReadSubtitlesMarkdownFilePath,
+  "utf-8",
+);
 
-const widgetPipeline = (html: string, rating: boolean = false): string => {
+const widgetPipeline = (
+  html: string,
+  { showRating = false, showSubtitle = true }: RenderableOptions = {},
+): string => {
   const shelfData = parseHtml(html);
   const renderable = widgetConverter(shelfData);
-  return renderShelf(renderable, rating);
+  return renderShelf(renderable, {
+    showRating,
+    showSubtitle,
+  });
 };
 
 describe("widget pipeline", () => {
@@ -144,13 +158,19 @@ describe("widget pipeline", () => {
   });
 
   test("read shelf", () => {
-    expect(widgetPipeline(readHtmlData, true)).toBe(
+    expect(widgetPipeline(readHtmlData, { showRating: true })).toBe(
       widgetReadRatingsRendered.replace(/\n$/, ""),
     );
   });
 
+  test("read shelf, ratings on, hide subtitles", () => {
+    expect(
+      widgetPipeline(readHtmlData, { showRating: true, showSubtitle: false }),
+    ).toBe(widgetReadSubtitlesRendered.replace(/\n$/, ""));
+  });
+
   test("read shelf, ratings off", () => {
-    expect(widgetPipeline(readHtmlData, false)).toBe(
+    expect(widgetPipeline(readHtmlData, { showRating: false })).toBe(
       widgetReadRendered.replace(/\n$/, ""),
     );
   });

@@ -71821,6 +71821,10 @@ var actionConfigSchema = external_exports.object({
     blankToUndefined,
     external_exports.enum(["true", "false"]).transform((v) => v === "true").default(false)
   ),
+  subtitles: external_exports.preprocess(
+    blankToUndefined,
+    external_exports.enum(["true", "false"]).transform((v) => v === "true").default(true)
+  ),
   limit: external_exports.preprocess(
     blankToUndefined,
     external_exports.string().regex(/^\d+$/, "Must contain only numbers").transform(Number).pipe(external_exports.number().int().positive()).default(10)
@@ -71851,13 +71855,18 @@ ${endMarker}` + readme.split(endMarker)[1];
 var escapeMarkdownText = (text3) => {
   return text3.replace(/\r\n?|\n/g, " ").replace(/([\\`*_{}[\]()#+\-.!<>&~|])/g, "\\$1").trim();
 };
-var renderShelf = (shelf, showRating = false) => {
+var formatTitle = (title, showSubtitle) => {
+  if (showSubtitle) return title;
+  const colonIdx = title.indexOf(":");
+  return colonIdx > 0 ? title.slice(0, colonIdx).trim() : title;
+};
+var renderShelf = (shelf, { showRating = false, showSubtitle = true } = {}) => {
   if (shelf.length === 0) {
     return "Shelf is empty";
   }
   const lines = [];
   shelf.forEach((book) => {
-    const title = escapeMarkdownText(book.title);
+    const title = formatTitle(escapeMarkdownText(book.title), showSubtitle);
     const authorName = escapeMarkdownText(book.authorName);
     const roundedRating = Math.floor(book.userRating);
     const stars = showRating && book.userRating !== 0 ? "\u2605".repeat(roundedRating) + "\u2606".repeat(5 - roundedRating) + ` (${book.userRating}/5)` : "";
@@ -86446,7 +86455,16 @@ var widgetConverter = (books) => {
 };
 var updateReadme = async (params) => {
   const actionConfig = parseInputs(params);
-  const { goodreadsId, shelf, readmePath, marker, sort, ratings, limit } = actionConfig;
+  const {
+    goodreadsId,
+    shelf,
+    readmePath,
+    marker,
+    sort,
+    ratings,
+    subtitles,
+    limit
+  } = actionConfig;
   const readmeFilePath = import_path.default.resolve(process.cwd(), readmePath);
   const readmeData = import_fs2.default.readFileSync(readmeFilePath, "utf-8");
   const fetched = await fetchWidgetShelf(
@@ -86460,7 +86478,10 @@ var updateReadme = async (params) => {
   const parsed = parseHtml(widgetCode);
   const limitedParsed = parsed.slice(0, limit);
   const renderable = widgetConverter(limitedParsed);
-  const rendered = renderShelf(renderable, ratings);
+  const rendered = renderShelf(renderable, {
+    showRating: ratings,
+    showSubtitle: subtitles
+  });
   const replaced = replaceSection(readmeData, marker, rendered);
   if (replaced === readmeData) {
     return {
@@ -86484,6 +86505,7 @@ var run = async () => {
     const marker = getInput("section");
     const sort = getInput("sort");
     const ratings = getInput("show-rating");
+    const subtitles = getInput("show-subtitles");
     const limit = getInput("max-books");
     const { hasChanged, bookCount } = await updateReadme({
       goodreadsId,
@@ -86492,6 +86514,7 @@ var run = async () => {
       marker,
       sort,
       ratings,
+      subtitles,
       limit
     });
     setOutput("changed", hasChanged);

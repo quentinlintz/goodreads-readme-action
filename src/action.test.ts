@@ -38,6 +38,7 @@ const inputs: Record<string, string> = {
   section: "GOODREADS-LIST",
   sort: "date-read",
   "show-rating": "true",
+  "show-subtitles": "false",
   "max-books": "10",
 };
 
@@ -71,6 +72,7 @@ describe("run", () => {
     expect(core.getInput).toHaveBeenCalledWith("section");
     expect(core.getInput).toHaveBeenCalledWith("sort");
     expect(core.getInput).toHaveBeenCalledWith("show-rating");
+    expect(core.getInput).toHaveBeenCalledWith("show-subtitles");
     expect(core.getInput).toHaveBeenCalledWith("max-books");
     expect(updateReadme).toHaveBeenCalledExactlyOnceWith({
       goodreadsId: inputs["goodreads-user-id"],
@@ -79,6 +81,7 @@ describe("run", () => {
       marker: inputs["section"],
       sort: inputs["sort"],
       ratings: inputs["show-rating"],
+      subtitles: inputs["show-subtitles"],
       limit: inputs["max-books"],
     });
   });

@@ -9,6 +9,7 @@ const defaultActionConfig = {
   limit: 10,
   marker: "GOODREADS-LIST",
   ratings: false,
+  subtitles: true,
   readmePath: "README.md",
   shelf: "currently-reading",
   sort: "user_date_added",
@@ -30,6 +31,7 @@ describe("parseInputs", () => {
         limit: "5",
         marker: "GOOD",
         ratings: "true",
+        subtitles: "false",
         readmePath: "README2.md",
         shelf: "read",
         sort: "date-read",
@@ -39,6 +41,7 @@ describe("parseInputs", () => {
       limit: 5,
       marker: "GOOD",
       ratings: true,
+      subtitles: false,
       readmePath: "README2.md",
       shelf: "read",
       sort: SortChoice.DateRead,
@@ -66,6 +69,7 @@ describe("parseInputs", () => {
         limit: " ",
         marker: " ",
         ratings: " ",
+        subtitles: " ",
         readmePath: " ",
         shelf: " ",
         sort: " ",
@@ -204,6 +208,28 @@ describe("parseInputs", () => {
           expect.arrayContaining([
             expect.objectContaining({
               path: ["ratings"],
+            }),
+          ]),
+        );
+      } else {
+        throw error;
+      }
+    }
+  });
+
+  test("subtitles not boolean", () => {
+    try {
+      parseInputs({
+        goodreadsId,
+        subtitles: "test",
+      });
+      expect.fail("inputs should have rejected the non-boolean subtitles");
+    } catch (error: unknown) {
+      if (error instanceof ZodError) {
+        expect(error.issues).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              path: ["subtitles"],
             }),
           ]),
         );

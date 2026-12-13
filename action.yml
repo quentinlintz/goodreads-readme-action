@@ -30,6 +30,10 @@ inputs:
     description: "Should stars be rendered"
     default: "false"
     required: false
+  show-subtitles:
+    description: "False removes everything past the first colon"
+    default: "true"
+    required: false
   max-books:
     description: "Max number of books to render"
     default: "10"
