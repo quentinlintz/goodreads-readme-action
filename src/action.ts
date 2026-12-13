@@ -9,6 +9,7 @@ export const run = async () => {
     const marker = core.getInput("section");
     const sort = core.getInput("sort");
     const ratings = core.getInput("show-rating");
+    const subtitles = core.getInput("show-subtitles");
     const limit = core.getInput("max-books");
 
     const { hasChanged, bookCount } = await updateReadme({
@@ -18,6 +19,7 @@ export const run = async () => {
       marker,
       sort,
       ratings,
+      subtitles,
       limit,
     });
 

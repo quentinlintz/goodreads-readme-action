@@ -5,6 +5,12 @@ const escapeMarkdownText = (text: string): string => {
     .trim();
 };
 
+const formatTitle = (title: string, showSubtitle: boolean) => {
+  if (showSubtitle) return title;
+  const colonIdx = title.indexOf(":");
+  return colonIdx > 0 ? title.slice(0, colonIdx).trim() : title;
+};
+
 export type RenderableBook = {
   title: string;
   authorName: string;
@@ -12,9 +18,14 @@ export type RenderableBook = {
   url: string;
 };
 
+export interface RenderableOptions {
+  showRating?: boolean;
+  showSubtitle?: boolean;
+}
+
 export const renderShelf = (
   shelf: RenderableBook[],
-  showRating: boolean = false,
+  { showRating = false, showSubtitle = true }: RenderableOptions = {},
 ): string => {
   if (shelf.length === 0) {
     return "Shelf is empty";
@@ -22,7 +33,7 @@ export const renderShelf = (
 
   const lines: string[] = [];
   shelf.forEach((book) => {
-    const title = escapeMarkdownText(book.title);
+    const title = formatTitle(escapeMarkdownText(book.title), showSubtitle);
     const authorName = escapeMarkdownText(book.authorName);
     const roundedRating = Math.floor(book.userRating);
     const stars =

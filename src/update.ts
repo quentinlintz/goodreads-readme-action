@@ -35,8 +35,16 @@ export const updateReadme = async (
   params: ParseInputsParams,
 ): Promise<UpdateReadmeOutput> => {
   const actionConfig = parseInputs(params);
-  const { goodreadsId, shelf, readmePath, marker, sort, ratings, limit } =
-    actionConfig;
+  const {
+    goodreadsId,
+    shelf,
+    readmePath,
+    marker,
+    sort,
+    ratings,
+    subtitles,
+    limit,
+  } = actionConfig;
 
   const readmeFilePath = path.resolve(process.cwd(), readmePath);
   const readmeData = fs.readFileSync(readmeFilePath, "utf-8");
@@ -51,7 +59,10 @@ export const updateReadme = async (
   const parsed = parseHtml(widgetCode);
   const limitedParsed = parsed.slice(0, limit);
   const renderable = widgetConverter(limitedParsed);
-  const rendered = renderShelf(renderable, ratings);
+  const rendered = renderShelf(renderable, {
+    showRating: ratings,
+    showSubtitle: subtitles,
+  });
   const replaced = replaceSection(readmeData, marker, rendered);
 
   if (replaced === readmeData) {
